@@ -1,0 +1,22 @@
+// Schema do Prisma ORM
+// Banco de dados: PostgreSQL (Neon)
+// Documentação: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Cidadao {
+  id             String   @id @default(uuid())
+  nomeCompleto   String   @map("full_name")
+  cpf            String   @unique @db.VarChar(11)
+  criadoEm       DateTime @default(now()) @map("created_at")
+
+  @@map("citizens")
+}

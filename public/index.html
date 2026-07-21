@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro Civil · Registro de Cidadãos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead__mark" aria-hidden="true">
+        
+      </div>
+      <div>
+        <p class="masthead__eyebrow">Registro Civil Digital</p>
+        <h1 class="masthead__title">Cadastro de Cidadãos</h1>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel panel--register" aria-labelledby="register-title">
+        <div class="panel__header">
+          <span class="panel__index">Livro I</span>
+          <h2 id="register-title">Nova inscrição</h2>
+          <p class="panel__hint">Preencha o nome completo e o CPF para efetivar o registro.</p>
+        </div>
+
+        <form id="register-form" class="form" novalidate>
+          <div class="field">
+            <label for="fullName">Nome completo</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Ex.: Maria da Silva Santos"
+              autocomplete="name"
+              required
+            />
+            <p class="field__error" id="fullName-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="cpf">CPF</label>
+            <input
+              type="text"
+              id="cpf"
+              name="cpf"
+              inputmode="numeric"
+              placeholder="000.000.000-00"
+              maxlength="14"
+              autocomplete="off"
+              required
+            />
+            <p class="field__error" id="cpf-error" role="alert"></p>
+          </div>
+
+          <button type="submit" class="button button--primary">
+            <span>Registrar cidadão</span>
+          </button>
+
+          <p class="form__feedback" id="register-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="stamp" id="stamp" hidden>
+          
+           
+          </div>
+          <div class="stamp__details">
+            <p class="stamp__label">Cidadão registrado com sucesso</p>
+            <p class="stamp__name" id="stampName"></p>
+            <p class="stamp__cpf" id="stampCpf"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--search" aria-labelledby="search-title">
+        <div class="panel__header">
+          <span class="panel__index">Livro II</span>
+          <h2 id="search-title">Consultar registros</h2>
+          <p class="panel__hint">Pesquise por nome ou número de CPF.</p>
+        </div>
+
+        <form id="search-form" class="form form--inline">
+          <div class="field field--search">
+            <label for="query" class="sr-only">Nome ou CPF</label>
+            <input
+              type="text"
+              id="query"
+              name="query"
+              placeholder="Digite um nome ou CPF…"
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit" class="button button--ghost">Pesquisar</button>
+        </form>
+
+        <div class="results" id="results" aria-live="polite">
+          <p class="results__empty">Os resultados da pesquisa aparecerão aqui.</p>
+        </div>
+      </section>
+    </main>
+
+  
+
+  <script src="script.js"></script>
+</body>
+</html>
